@@ -1,0 +1,131 @@
+{
+ "summary": "已用 `git diff HEAD` 审阅 `AESTHETIC.md` 的 105 行未提交改动，并逐项对照 `readmes/` 中的本地出处，含 Impeccable 的 craft floor。最高优先级是补上改版时的功能保全验收。其余问题集中在无障碍漏检、规则优先级、出处范围和中文排版的可执行性。Hallmark 的自定义单一方向、首屏冷审、三级门槛，以及 Impeccable 的指数缓出、按使用场景选明暗和按真实轮廓抠图，均有原文依据。中文正文行高 1.7–1.8 和避免负字距可以作为默认值，`text-spacing-trim` 也确实用于全角标点间距，具体值应按所需效果选择。以下证据来自原文、规范和可复现的最小反例。未修改文件，未运行浏览器渲染。",
+ "findings": [
+  {
+   "severity": "high",
+   "file": "AESTHETIC.md",
+   "line": 73,
+   "issue": "补上改版前后的功能保全验收。对既有页面先记录需求、链接、字段和交互，再通过正常入口验证改版后的键盘操作、提交及失败恢复。截图和独立审阅只能补充这项验收。",
+   "evidence": "第 75–78 行的交付步骤可以在表单提交处理器被删掉后全部执行。复现时保留按钮和成功提示，移除实际提交调用，三个宽度的初始截图仍可完全相同。第 61 行虽禁止假成功，收尾步骤却无需触发表单。`readmes/Nutlope_hallmark.md:24,74–83` 明确要求改版前记录链接、字段、处理器和标题，缺项即失败。`readmes/impeccable_craft-floor.md:14–17` 还要求验证可用控件、关键状态、键盘焦点和需求覆盖。"
+  },
+  {
+   "severity": "medium",
+   "file": "AESTHETIC.md",
+   "line": 35,
+   "issue": "补齐文字对比度门槛及其适用范围。普通文字和占位符用 4.5:1，只有达到大字定义时才用 3:1。用实际渲染的前景与背景计算，并单独验证传达必要信息的控件边界、状态和图形。",
+   "evidence": "`#888` 对白底的对比度约 3.54:1。把同一颜色用在 20 CSS px 常规字重的标题和输入框占位符上，第 35 行没有给出“大字”的客观门槛，也没明确覆盖占位符，两者都可能被放行。`readmes/impeccable_craft-floor.md:9` 明列占位符。WCAG 大字门槛为 18 pt 常规、14 pt 粗体或 CJK 等效大小，必要的非文本信息另有对比度要求。[WCAG 2.2 最低对比度](https://www.w3.org/TR/WCAG22/#contrast-minimum) [大字定义](https://www.w3.org/TR/WCAG22/#dfn-large-scale) [非文本对比度](https://www.w3.org/TR/WCAG22/#non-text-contrast)"
+  },
+  {
+   "severity": "medium",
+   "file": "AESTHETIC.md",
+   "line": 75,
+   "issue": "把三档宽度定义为本地抽查起点，按项目断点、窄屏、缩放、真实长文案及已支持主题补测。交付时说明实际覆盖的环境。",
+   "evidence": "在四列表格上设 360px 最小宽度，375、768、1280px 都能通过，320px 时仍可能整页横向溢出。单主题产品也无法按字面验收另一套主题。`readmes/Nutlope_hallmark.md:69–70` 只说明 Hallmark 自己扫八档，未给出此处三档。`readmes/impeccable_craft-floor.md:7,12` 要求在渲染结果的每个断点跑真实文案，`readmes/nextlevelbuilder_ui-ux-pro-max-skill.md:208–215,417` 还要求验证缩放、文字重排与各个受支持主题。"
+  },
+  {
+   "severity": "medium",
+   "file": "AESTHETIC.md",
+   "line": 15,
+   "issue": "把覆盖顺序写成可执行规则。明确哪些机械检查属于不可放行门槛、哪些属于可由简报覆盖的默认项，并明确用户模板与显式禁令发生冲突时如何处理。",
+   "evidence": "给代理一个明确要求在标题上方保留栏目眉标的品牌模板。第 14 行要求照做，第 15 行要求禁令优先，第 41 行又禁止眉标，三处没有给出一致的处理办法。`readmes/impeccable_craft-floor.md:3,19–28` 明确允许已确定的简报或视觉体系覆盖默认项，并把眉标单独列为禁令。`readmes/anthropics_frontend-design.md:45` 对自身列出的默认风格则允许明确简报覆盖。"
+  },
+  {
+   "severity": "medium",
+   "file": "AESTHETIC.md",
+   "line": 60,
+   "issue": "给每类反模式标出可破例范围和触发条件。保留已授权的字体、真实交互和有信息作用的结构，只在它们成为无任务依据的默认时改写。",
+   "evidence": "给定一个锁定 Inter 的品牌站和一个以真实订阅为主要任务的页面，第 60–63 行的“看到就重写”可触发换字体或删订阅。第 65 行同时允许有据可查的例外。`readmes/Nutlope_hallmark.md:13–20` 批评的是每页都附带订阅，且把订阅列为邮件简报页的主要任务。`readmes/pbakaus_impeccable.md:25,109` 分别举例滥用 Inter 和紫到蓝渐变，并明确允许品牌字体例外，未把“Inter + 紫色”定义成联合禁令。"
+  },
+  {
+   "severity": "medium",
+   "file": "AESTHETIC.md",
+   "line": 54,
+   "issue": "把“一个动效时刻”限定为主动吸引注意的编排。允许用于表达展开、保存和状态切换的必要反馈，并明确减少动效模式同样要覆盖脚本驱动的 WebGL。",
+   "evidence": "实现带一次首屏揭示的设置页，再展开折叠面板并保存。照第 54 行字面执行会让代理删掉有用的状态过渡，或对操作反馈也一律套用指数缓出。`readmes/impeccable_craft-floor.md:13` 约束编排型动效，`readmes/anthropics_frontend-design.md:32` 明确允许解释用户操作结果的反馈。第 56 行的出典 `readmes/PavelDoGreat_WebGL-Fluid-Simulation.md:1–13` 只展示流体工具，使用次数和用途属于本地规则。复现时只禁用 CSS 动画，再开启减少动效偏好，独立的 WebGL 渲染循环仍可继续运行。"
+  },
+  {
+   "severity": "medium",
+   "file": "AESTHETIC.md",
+   "line": 43,
+   "issue": "把中英文行长改为宽屏下的近似最大栏宽。中文可用 `ic` 或 `em` 近似，英文可用 `ch`。窄屏和缩放时正常回流，保留可读字号，并验证连续英文、URL 和长编号。",
+   "evidence": "320 CSS px 宽的页面两侧各留 16px，16px 全宽汉字每行最多 18 个。硬性满足 30 字的下限需要至少 480px 内容宽度，或把字号压到 9.6px。`ch` 以数字 `0` 的字形进宽为基准，在比例字体里只能近似估算英文行长。`readmes/impeccable_craft-floor.md:12` 要求修复真实文案在断点上的溢出。[CSS 字体相对长度](https://www.w3.org/TR/css-values-4/#font-relative-lengths)"
+  },
+  {
+   "severity": "medium",
+   "file": "AESTHETIC.md",
+   "line": 44,
+   "issue": "把等宽数字和数值对齐分别配置。为实际使用的数字字体验证 `tnum`，数值列另设右对齐，需要比较小数位时约定统一精度或实现小数点对齐。",
+   "evidence": "在同列放入 `2.5`、`12.05` 和 `−1.00`，仅给单元格加 `font-variant-numeric: tabular-nums`，位数不同仍会使小数点错位。实际回退字体缺少 `tnum` 时，声明也不会合成等宽数字。[CSS 数字字形](https://www.w3.org/TR/css-fonts-4/#font-variant-numeric-prop) [CSS 字体特性缺失时的行为](https://www.w3.org/TR/css-fonts-4/#feature-precedence)"
+  },
+  {
+   "severity": "medium",
+   "file": "AESTHETIC.md",
+   "line": 40,
+   "issue": "把规则限定为避免仅用颜色传达层级或状态。保留表达分组、控件边界、焦点和状态所需的标签、边线或颜色，并为状态提供文字或形状线索。",
+   "evidence": "在监控页放置外观相同的“正常”和“异常”项，再加一个仅有边线的输入控件。机械地删除状态标签及边线会丢失可辨识信息，第 85 行又明确要求用强调色突出异常。`readmes/impeccable_craft-floor.md:14–15,33–35` 要求焦点和状态可见，并建议用完整边框或标签。`readmes/Nutlope_hallmark.md:13` 只批评滥用标签和空框，`readmes/anthropics_frontend-design.md:30` 明确允许承载信息的结构线和标签。"
+  },
+  {
+   "severity": "medium",
+   "file": "AESTHETIC.md",
+   "line": 33,
+   "issue": "拆开颜色规则的出处和适用范围。将按目标对比度生成色阶归给 Leonardo，将有色表面上的次级文字处理归给 Impeccable。把 OKLCH 与强调色色偏写为项目可选策略，保留语义色并逐个验证实际使用的颜色对。",
+   "evidence": "`readmes/adobe_leonardo.md:12–18,31,73–75` 支持对比度驱动生成，未指定 OKLCH。`readmes/impeccable_craft-floor.md:9` 只要求有色表面上的次级文字取该表面或前景的色相。第 34 行引用的 `readmes/google-labs-code_design.md.md:40–50` 是单个 Heritage 示例，其中蓝灰次级色、暖石灰背景和陶红强调分别承担不同角色。把例子当成通则，会让代理在多序列图表或监控页把分类色、异常色和操作色压成一套。"
+  },
+  {
+   "severity": "medium",
+   "file": "AESTHETIC.md",
+   "line": 69,
+   "issue": "明确项目现有设计文档和主题接口是编辑入口。已有唯一来源时沿用它，项目采用 Google 的 `DESIGN.md` 格式时再按其 YAML 规范记录。把 Astryx 的 CSS 变量换肤和按需导出组件标为库用法。",
+   "evidence": "在已有一个普通 Markdown `DESIGN.md`、主题由组件库管理的项目里，只调整一张页面。第 16 行要求沿用原系统，第 69–70 行却可能触发格式重写、平行 token 或整批复制组件。`readmes/google-labs-code_design.md.md:3–7` 定义的是一种文档格式。`readmes/Nutlope_hallmark.md:67` 要求读取项目和锁定的设计文件。`readmes/meta_astryx.md:29–35,58–62` 支持正常导入并在需要时用 `swizzle` 导出，给代理的库说明写入 `AGENTS.md` 或 `CLAUDE.md`。`readmes/shadcn-ui_ui.md:3` 支持开放代码和自建组件库。"
+  },
+  {
+   "severity": "medium",
+   "file": "AESTHETIC.md",
+   "line": 77,
+   "issue": "把独立审阅写成有可用且获授权的审阅器时执行。缺少该能力时完成本地核验，并在交付中标明独立审阅未执行。若保留具体命令，写明所属运行环境和安装前提。",
+   "evidence": "`readmes/Nutlope_hallmark.md:69–70` 支持的是自身流程中的新上下文子代理，未指定 ChatGPT `review`。本地出典找不到 `impeccable-finish-reviewer` 这个入口，且 `readmes/pbakaus_impeccable.md:28,149–176` 记载的是 `critique`、`audit` 以及手动安装会跳过子代理。按该 README 手动安装后，即使已有 Impeccable，也无法保证执行第 77 行指定的独立审阅。"
+  },
+  {
+   "severity": "low",
+   "file": "AESTHETIC.md",
+   "line": 36,
+   "issue": "逐项注明出处和适用条件。标题单词异色归给 Hallmark 或 frontend-design，渐变文字归给 Impeccable 的默认反模式，紫粉渐变保留行业语境。若要把其中某项升级为全局禁令，应明确标为自定。",
+   "evidence": "`readmes/nextlevelbuilder_ui-ux-pro-max-skill.md:85–130,191` 在水疗示例和银行语境举出紫粉渐变反模式。`readmes/Nutlope_hallmark.md:13–15` 指出单个标题词异色，并允许对惯性门槛记录理由后破例。`readmes/impeccable_craft-floor.md:19–21,31–34` 把渐变文字列在可由简报覆盖的默认项下。用一个已有紫粉品牌渐变的项目即可触发错误改色。"
+  },
+  {
+   "severity": "low",
+   "file": "AESTHETIC.md",
+   "line": 21,
+   "issue": "将题材衍生设计的主张同时归给 frontend-design，将主题材质与页面结构分开归给 Hallmark。缺少素材时先区分核心事实和可省略的佐证，界面可省略无内容区块，关键事实缺失再集中询问。",
+   "evidence": "`readmes/Nutlope_hallmark.md:19–23,59,67` 支持主题是材质而非内容结构，也支持索取真实材料和禁止编造，未要求留空展示。`readmes/anthropics_frontend-design.md:11–13` 直接支持从题材、行业材料和语言派生设计。用没有客户证言的落地页复现，第 23 行的“留空并问”可能留下空证言组件，尽管主任务可以用真实现有材料完成。"
+  },
+  {
+   "severity": "low",
+   "file": "AESTHETIC.md",
+   "line": 51,
+   "issue": "用明确标注的评审状态、版本或数据来源区分草案与定稿。凡涉及实际数据比较，要求标记、坐标和连线保持准确，即使页面仍处在讨论阶段。",
+   "evidence": "在同一张备选方案图中放入已经测得的数据和待确认的方案，整图无法同时满足“粗糙程度与确定程度成反比”，文档也没有提供两者的可观察尺度。代理若按手绘程度判断，可能给已测数据的柱边或连线加入扰动。`readmes/rough-stuff_rough.md:3–6` 和 `readmes/excalidraw_excalidraw.md:46–58` 只支持手绘表现能力，`readmes/tldraw_tldraw.md:16,25–32` 将其定位为通用画布。"
+  },
+  {
+   "severity": "low",
+   "file": "AESTHETIC.md",
+   "line": 64,
+   "issue": "把 Lucide 写为缺少既有图标体系时的可选默认。把一致的视觉线宽归给 craft floor，允许为已有品牌图标、数据标记或平台专用控件保留适当图形。",
+   "evidence": "`readmes/lucide-icons_lucide.md:27–44` 介绍 Lucide 图标及各平台包，没有要求所有项目只用一套库。`readmes/impeccable_craft-floor.md:40` 才明确要求图标风格一致，并允许自绘 SVG。已有统一内部图标库的项目可复现第 64 行与第 16 行之间的歧义，代理可能为一个新增图标再引入 Lucide。"
+  },
+  {
+   "severity": "low",
+   "file": "AESTHETIC.md",
+   "line": 71,
+   "issue": "把首段 CSS 注释限定为自包含页面的做法。组件化项目在现有页面级设计文档、组件说明或约定的设计记录中保存决定。",
+   "evidence": "`readmes/Nutlope_hallmark.md:65–72` 将首段 CSS 注释用于 Hallmark 生成的自包含 HTML/CSS。用全部样式由 Tailwind 类和共享 token 表达的页面复现，它没有页面专属 CSS，照第 71 行执行会新建无用样式文件，或把页面决策误写到其他页面共用的入口。"
+  },
+  {
+   "severity": "low",
+   "file": "AESTHETIC.md",
+   "line": 84,
+   "issue": "将 `dataviz` 和 `gongwen-skill` 设为运行环境具有对应能力时的入口。若入口不可用，沿用项目已有绘图工具、用户模板和格式要求，继续完成任务。",
+   "evidence": "在只包含本次仓库和 `readmes/` 的干净环境中，按第 84 行查找 `dataviz`、按第 14 和 89 行查找 `gongwen-skill`，仓库没有这些入口，第 105 行的安装状态也没有覆盖它们。按文档字面执行时，代理可能把找不到特定技能当成无法交付图或稿件。"
+  }
+ ]
+}

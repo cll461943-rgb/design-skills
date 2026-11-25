@@ -1,0 +1,7 @@
+# 本地生成物
+*.bak-*
+_*.html
+node_modules/
+__pycache__/
+*.mp4
+*.png.tmp

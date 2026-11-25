@@ -1,0 +1,293 @@
+[
+  {
+    "id": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "category": "direction",
+    "what_for": "按产品行业生成界面风格、配色和排版方案。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "anthropics/skills",
+    "url": "https://github.com/anthropics/skills",
+    "category": "direction",
+    "what_for": "使用 frontend-design、theme-factory、canvas-design、web-artifacts-builder、algorithmic-art、brand-guidelines、webapp-testing 这七个技能辅助设计、实现和验收。",
+    "license": "UNVERIFIED",
+    "installed_locally": true,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431",
+    "license_note": "GitHub API 未返回许可证；各技能目录内有各自的 LICENSE.txt，以其为准。"
+  },
+  {
+    "id": "pbakaus/impeccable",
+    "url": "https://github.com/pbakaus/impeccable",
+    "category": "direction",
+    "what_for": "诊断界面设计问题并用定向命令精修页面和组件。",
+    "license": "Apache-2.0",
+    "installed_locally": true,
+    "install": {
+      "kind": "npx",
+      "command": "npx impeccable install --providers=claude --scope=global"
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "Nutlope/hallmark",
+    "url": "https://github.com/Nutlope/hallmark",
+    "category": "direction",
+    "what_for": "参考页面设计规范并用浏览器检查不同视口下的实际表现。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "claude-skill",
+      "command": "npx skills add nutlope/hallmark -g"
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "google-labs-code/design.md",
+    "url": "https://github.com/google-labs-code/design.md",
+    "category": "design-record",
+    "what_for": "记录设计意图和视觉令牌，供编程代理在多页面之间复用。",
+    "license": "Apache-2.0",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "meta/astryx",
+    "url": "https://github.com/meta/astryx",
+    "category": "components",
+    "what_for": "参考可定制主题和无障碍 React 组件的实现。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "npm",
+      "command": "npm install @astryxdesign/core @astryxdesign/theme-neutral @stylexjs/stylex"
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "shadcn-ui/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "category": "components",
+    "what_for": "以开放源码的界面组件为起点构建自有组件库。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "tailwindlabs/tailwindcss",
+    "url": "https://github.com/tailwindlabs/tailwindcss",
+    "category": "components",
+    "what_for": "使用原子化 CSS 类实现组件样式和响应式布局。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "google-labs-code/stitch-skills",
+    "url": "https://github.com/google-labs-code/stitch-skills",
+    "category": "design-to-code",
+    "what_for": "借助 Stitch 生成界面并把设计令牌和布局落实到前端代码。",
+    "license": "Apache-2.0",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "GLips/Figma-Context-MCP",
+    "url": "https://github.com/GLips/Figma-Context-MCP",
+    "category": "design-to-code",
+    "what_for": "读取结构化 Figma 元数据以还原设计稿。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "magicuidesign/magicui",
+    "url": "https://github.com/magicuidesign/magicui",
+    "category": "components",
+    "what_for": "参考界面组件和交互效果以实现展示页。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "lucide-icons/lucide",
+    "url": "https://github.com/lucide-icons/lucide",
+    "category": "icons",
+    "what_for": "为界面操作和状态选用风格统一的矢量图标。",
+    "license": "NOASSERTION",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431",
+    "license_note": "GitHub 未识别许可证（NOASSERTION），仓库自述为 ISC 系许可，使用前看仓库 LICENSE。"
+  },
+  {
+    "id": "adobe/leonardo",
+    "url": "https://github.com/adobe/leonardo",
+    "category": "color",
+    "what_for": "按目标对比度生成适配明暗主题的色阶。",
+    "license": "Apache-2.0",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "excalidraw/excalidraw",
+    "url": "https://github.com/excalidraw/excalidraw",
+    "category": "canvas-sketch",
+    "what_for": "绘制低保真线框、架构草图和协作白板。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "tldraw/tldraw",
+    "url": "https://github.com/tldraw/tldraw",
+    "category": "canvas-sketch",
+    "what_for": "用可扩展的无限画布制作支持交互的设计草图。",
+    "license": "NOASSERTION",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431",
+    "license_note": "自定义许可（NOASSERTION），生产使用需要授权密钥，商用前务必阅读 LICENSE。"
+  },
+  {
+    "id": "rough-stuff/rough",
+    "url": "https://github.com/rough-stuff/rough",
+    "category": "canvas-sketch",
+    "what_for": "为草图、白板和教学图示绘制手绘风格图形。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "PavelDoGreat/WebGL-Fluid-Simulation",
+    "url": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
+    "category": "motion",
+    "what_for": "参考实时流体模拟制作可交互的网页背景动效。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "danielgatis/rembg",
+    "url": "https://github.com/danielgatis/rembg",
+    "category": "assets",
+    "what_for": "批量移除产品图和其他展示素材的背景。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2124956200450052431"
+  },
+  {
+    "id": "remotion-dev/remotion",
+    "url": "https://github.com/remotion-dev/remotion",
+    "category": "motion",
+    "what_for": "使用 React 组件编排并渲染可复用的视频片段。",
+    "license": "NOASSERTION",
+    "installed_locally": false,
+    "install": {
+      "kind": "claude-skill",
+      "command": "npx skills add remotion-dev/skills"
+    },
+    "source_post": "https://x.com/seeconvm/status/2122405510779375668",
+    "license_note": "自定义许可（NOASSERTION）：个人和 3 人以内公司免费，更大团队需公司授权（动效课程笔记）。"
+  },
+  {
+    "id": "heygen-com/hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "category": "motion",
+    "what_for": "用 HTML、CSS 和 JavaScript 编排画面并渲染视频。",
+    "license": "Apache-2.0",
+    "installed_locally": false,
+    "install": {
+      "kind": "claude-skill",
+      "command": "claude plugin marketplace add heygen-com/hyperframes && claude plugin install hyperframes@hyperframes"
+    },
+    "source_post": "https://x.com/seeconvm/status/2122405510779375668"
+  },
+  {
+    "id": "greensock/GSAP",
+    "url": "https://github.com/greensock/GSAP",
+    "category": "motion",
+    "what_for": "使用时间轴精确编排网页动效的节奏和过渡。",
+    "license": "UNVERIFIED",
+    "installed_locally": false,
+    "install": {
+      "kind": "claude-skill",
+      "command": "npx skills add https://github.com/greensock/gsap-skills"
+    },
+    "source_post": "https://x.com/seeconvm/status/2122405510779375668",
+    "license_note": "GitHub API 未返回许可证；动效课程笔记称已全部免费，使用前看官方许可条款。"
+  },
+  {
+    "id": "mrdoob/three.js",
+    "url": "https://github.com/mrdoob/three.js",
+    "category": "motion",
+    "what_for": "在浏览器中构建和渲染可交互的三维动画。",
+    "license": "MIT",
+    "installed_locally": false,
+    "install": {
+      "kind": "none",
+      "command": ""
+    },
+    "source_post": "https://x.com/seeconvm/status/2122405510779375668"
+  }
+]

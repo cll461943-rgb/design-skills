@@ -1,0 +1,427 @@
+<title>协作台接力单</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600&display=swap">
+<style>
+/* 方向：接力交接单。协作台独有的事实是任务按 识别 → 分发 → 执行与提交 → 验收 交接，不同执行者接手；
+   页面以这条交接线为骨架：一行一个任务，执行与提交按"同一执行者的一次运行"逐条列出，并行运行分开写，不跨人拼接。
+   决定：统计卡改为一句汇总；顶部只放需要人处理的事；强调色只给可操作控件，状态用语义色 + 文字；
+   时间范围是真筛选（相对快照时刻）；不设编排型动效，只有展开行时的反馈过渡。
+   布局：宽屏 主栏（需处理 → 接力单 → 事件）+ 侧栏（执行者 → 最新产出）；窄屏单列，每个任务的各站纵向排开。 */
+:root {
+  --bg: oklch(97.4% 0.006 205);
+  --surface: oklch(99.4% 0.003 205);
+  --sunk: oklch(94.6% 0.008 210);
+  --ink: oklch(24% 0.02 235);
+  --muted: oklch(45% 0.02 235);
+  --line: oklch(87% 0.012 220);
+  --edge: oklch(60% 0.02 230);
+  --accent: oklch(47% 0.16 262);
+  --accent-ink: oklch(99% 0 0);
+  --ok: oklch(47% 0.11 152);
+  --warn: oklch(47% 0.11 68);
+  --warn-tint: oklch(95% 0.04 85);
+  --fail: oklch(50% 0.17 27);
+  --a-opus: oklch(34% 0.03 255);
+  --a-codex: oklch(46% 0.09 185);
+  --a-gemini: oklch(48% 0.13 280);
+  --a-other: oklch(52% 0.02 235);
+  --f-display: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  --f-body: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --step--1: 0.8125rem; --step-0: 0.9375rem; --step-1: 1.125rem; --step-3: 2rem;
+  --r: 6px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: oklch(19.5% 0.012 235); --surface: oklch(23.5% 0.014 235); --sunk: oklch(17% 0.012 235);
+  --ink: oklch(93% 0.008 220); --muted: oklch(73% 0.015 225); --line: oklch(34% 0.016 235); --edge: oklch(58% 0.02 230);
+  --accent: oklch(76% 0.11 262); --accent-ink: oklch(18% 0.02 262);
+  --ok: oklch(77% 0.13 152); --warn: oklch(82% 0.12 80); --warn-tint: oklch(27% 0.04 80); --fail: oklch(74% 0.15 27);
+  --a-opus: oklch(88% 0.02 255); --a-codex: oklch(78% 0.1 185); --a-gemini: oklch(78% 0.11 285); --a-other: oklch(70% 0.015 235);
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: oklch(19.5% 0.012 235); --surface: oklch(23.5% 0.014 235); --sunk: oklch(17% 0.012 235);
+  --ink: oklch(93% 0.008 220); --muted: oklch(73% 0.015 225); --line: oklch(34% 0.016 235); --edge: oklch(58% 0.02 230);
+  --accent: oklch(76% 0.11 262); --accent-ink: oklch(18% 0.02 262);
+  --ok: oklch(77% 0.13 152); --warn: oklch(82% 0.12 80); --warn-tint: oklch(27% 0.04 80); --fail: oklch(74% 0.15 27);
+  --a-opus: oklch(88% 0.02 255); --a-codex: oklch(78% 0.1 185); --a-gemini: oklch(78% 0.11 285); --a-other: oklch(70% 0.015 235);
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 var(--step-0)/1.7 var(--f-body);
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+::selection { background: color-mix(in oklch, var(--accent) 28%, transparent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.wrap { max-width: 1240px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* 顶栏 */
+.top { border-bottom: 1px solid var(--line); background: var(--surface); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; padding-block: 14px; }
+.brand { font: 600 var(--step-1)/1.2 var(--f-display); letter-spacing: 0.02em; }
+nav ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; margin: 0; padding: 0; }
+nav a { color: var(--muted); text-decoration: none; padding-block: 4px; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--ink); text-decoration: underline; }
+nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 500; }
+.ctl { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--muted); font-size: var(--step--1); }
+.ctl select, .ctl button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--edge);
+  border-radius: var(--r); padding: 5px 10px; min-height: 32px; }
+.ctl button:disabled { cursor: not-allowed; color: var(--muted); }
+.navnote { flex-basis: 100%; font-size: var(--step--1); color: var(--muted); }
+
+main.wrap { padding-block: 28px 56px; display: grid; gap: 40px; }
+.head { display: grid; gap: 8px; }
+.head h1 { font: 600 var(--step-3)/1.25 var(--f-display); letter-spacing: 0.01em; }
+.head p { color: var(--muted); max-width: 40em; }
+.head strong { color: var(--ink); font-weight: 600; }
+
+.cols { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1080px) { .cols { grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; } }
+.cols > * { min-width: 0; display: grid; gap: 40px; align-content: start; }
+section { display: grid; gap: 14px; }
+section > h2 { font: 700 var(--step-1)/1.4 var(--f-body); }
+.note { color: var(--muted); font-size: var(--step--1); max-width: 60em; }
+
+/* 需要处理 */
+.attn { border: 1px solid color-mix(in oklch, var(--warn) 45%, var(--line)); background: var(--warn-tint);
+  border-radius: var(--r); padding: 16px 18px; display: grid; gap: 10px; }
+.attn-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.attn-row .state { color: var(--warn); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.attn-row .id { font-weight: 600; }
+.attn p { max-width: 46em; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.btn { font: 500 var(--step--1)/1 var(--f-body); border-radius: var(--r); padding: 9px 14px; min-height: 36px; cursor: pointer;
+  border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.08); }
+.status-msg { flex-basis: 100%; font-size: var(--step--1); color: var(--ink); overflow-wrap: anywhere; }
+.status-msg code { font-size: 0.95em; background: var(--surface); padding: 1px 5px; border-radius: 4px; user-select: all; }
+.empty { color: var(--muted); }
+
+/* 接力单 */
+.relay { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.r-head, .r-sum { display: grid; grid-template-columns: minmax(0, 2fr) 5.2em 8.6em minmax(0, 2.4fr) 6.6em; column-gap: 16px; }
+.cell .who, .run .span { white-space: nowrap; }
+.r-head { font-size: var(--step--1); color: var(--muted); border-bottom: 1px solid var(--line); background: var(--sunk); padding: 9px 14px; }
+details.r { border-bottom: 1px solid var(--line); }
+details.r:last-child { border-bottom: 0; }
+.r-sum { list-style: none; cursor: pointer; padding: 12px 14px; align-items: start; }
+.r-sum::-webkit-details-marker { display: none; }
+.r-sum:hover { background: color-mix(in oklch, var(--sunk) 70%, transparent); }
+.r-sum > * { min-width: 0; }
+.task { display: grid; gap: 1px; }
+.task .t { font-weight: 500; overflow-wrap: anywhere; }
+.task .m { font-size: var(--step--1); color: var(--muted); display: flex; flex-wrap: wrap; gap: 0 10px; }
+.task .m b { font-weight: 600; color: var(--ink); }
+.flag { font-weight: 600; }
+.flag.run { color: var(--warn); }
+.flag.bad { color: var(--fail); }
+.cell { font-size: var(--step--1); line-height: 1.5; display: grid; gap: 4px; }
+.cell .sl { color: var(--muted); }
+.cell .none { color: var(--muted); }
+.who { display: inline-flex; align-items: center; gap: 6px; }
+.run { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+.run .span { color: var(--ink); font-weight: 500; }
+.run .d { color: var(--muted); }
+.run .st { font-weight: 600; }
+.run .st.fail { color: var(--fail); }
+.run .st.open { color: var(--muted); font-weight: 400; }
+.verdict.ok { color: var(--ok); font-weight: 600; }
+.verdict.rej { color: var(--fail); font-weight: 600; }
+.dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: var(--c, var(--a-other)); }
+.dot.sq { border-radius: 2px; }
+.dot.tri { width: 0; height: 0; border-radius: 0; background: none; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid var(--c); }
+.r-body { padding: 0 14px 16px; display: grid; gap: 8px; font-size: var(--step--1); color: var(--muted); }
+.r-body ul { margin: 0; padding-left: 1.2em; }
+.r-body li { max-width: 62em; }
+.r-body .why { color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: var(--step--1); color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.cell .sl { display: none; }
+@media (max-width: 760px) {
+  .r-head { display: none; }
+  .r-sum { grid-template-columns: 4.5em minmax(0, 1fr); row-gap: 6px; }
+  .r-sum > .task { grid-column: 1 / -1; margin-bottom: 2px; }
+  .cell { display: contents; }
+  .cell .sl { display: block; grid-column: 1; }
+  .cell .val { grid-column: 2; display: grid; gap: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  details.r[open] .r-body { animation: open 200ms cubic-bezier(.16, 1, .3, 1); }
+  @keyframes open { from { opacity: .4; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+}
+
+/* 事件 */
+.events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.events li { display: grid; grid-template-columns: 6.6em 6.5em minmax(0, 1fr); gap: 2px 14px; padding: 9px 0;
+  border-bottom: 1px solid var(--line); font-size: var(--step--1); align-items: baseline; }
+.events time { color: var(--muted); }
+.events .who { color: var(--ink); font-weight: 500; }
+.events .msg { overflow-wrap: anywhere; }
+.events .k { color: var(--muted); margin-right: 6px; }
+.events em { font-style: normal; font-weight: 600; margin-right: 6px; }
+.events em.ok { color: var(--ok); }
+.events em.bad { color: var(--fail); }
+.events details summary { cursor: pointer; color: var(--accent); width: fit-content; }
+.events details p { margin-top: 4px; color: var(--ink); max-width: 62em; }
+.events details .tk { color: var(--muted); }
+@media (max-width: 560px) { .events li { grid-template-columns: 6.6em minmax(0, 1fr); } .events .msg { grid-column: 1 / -1; } }
+
+/* 侧栏 */
+.agents { display: grid; border-top: 1px solid var(--line); }
+.agent { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.agent .n { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.agent .n .live { margin-left: auto; font-size: var(--step--1); font-weight: 500; }
+.live.busy { color: var(--ok); }
+.live.idle { color: var(--muted); }
+.agent .role { font-size: var(--step--1); color: var(--muted); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: var(--step--1); margin: 0; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; text-align: right; }
+.kv dd.bad { color: var(--fail); }
+.hist { font-size: var(--step--1); color: var(--muted); }
+.outs { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.outs li { padding: 12px 0; border-bottom: 1px solid var(--line); display: grid; gap: 2px; }
+.outs .f { font-weight: 500; overflow-wrap: anywhere; }
+.outs .m { font-size: var(--step--1); color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
+.outs .m .ok { color: var(--ok); font-weight: 600; }
+.outs .m .wait { color: var(--warn); font-weight: 600; }
+.outs .p { font-size: var(--step--1); color: var(--muted); overflow-wrap: anywhere; }
+
+footer.wrap { padding-block: 0 40px; color: var(--muted); font-size: var(--step--1); }
+footer p { max-width: 62em; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <span class="brand">协作台</span>
+    <nav aria-label="页面">
+      <ul>
+        <li><a href="#" aria-current="page">总览</a></li>
+        <li><a href="http://127.0.0.1:8770/#board" target="_blank" rel="noopener">任务看板</a></li>
+        <li><a href="http://127.0.0.1:8770/#team" target="_blank" rel="noopener">团队成员</a></li>
+        <li><a href="http://127.0.0.1:8770/#runs" target="_blank" rel="noopener">运行记录</a></li>
+        <li><a href="http://127.0.0.1:8770/#artifacts" target="_blank" rel="noopener">产出物</a></li>
+      </ul>
+    </nav>
+    <div class="ctl">
+      <label for="range">时间范围</label>
+      <select id="range">
+        <option value="2">快照前 2 小时</option>
+        <option value="today" selected>快照当天</option>
+        <option value="72">快照前 3 天</option>
+      </select>
+      <button id="refresh" type="button" disabled aria-describedby="refresh-why">刷新</button>
+      <span id="refresh-why" class="vh">静态示范稿，无法连接本地协作台，所以刷新不可用</span>
+    </div>
+    <p class="navnote">示范稿只改版了总览。其他四页链接到本机协作台，只在运行协作台的这台电脑上能打开。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <h1>总览</h1>
+    <p id="summary"></p>
+  </div>
+
+  <div class="cols">
+    <div>
+      <section aria-labelledby="h-attn">
+        <h2 id="h-attn">需要你处理</h2>
+        <div id="attn"></div>
+      </section>
+
+      <section aria-labelledby="h-relay">
+        <h2 id="h-relay">接力单</h2>
+        <p class="note">每行一个任务，按 识别、分发、执行与提交、验收 的顺序记录谁在什么时候接手。执行与提交每行是同一个执行者的一次运行，几家并行时分开列出。点开一行可看分配理由和验收标准。</p>
+        <div class="legend" id="legend"></div>
+        <p class="note" id="relay-count" role="status" aria-live="polite"></p>
+        <div class="relay" id="relay"></div>
+      </section>
+
+      <section aria-labelledby="h-ev">
+        <h2 id="h-ev">最近事件</h2>
+        <ul class="events" id="events"></ul>
+      </section>
+    </div>
+
+    <aside>
+      <section aria-labelledby="h-ag">
+        <h2 id="h-ag">执行者</h2>
+        <div class="agents" id="agents"></div>
+        <p class="hist" id="hist"></p>
+      </section>
+      <section aria-labelledby="h-out">
+        <h2 id="h-out">最新产出</h2>
+        <ul class="outs" id="outs"></ul>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p id="foot"></p>
+</footer>
+
+<script>
+const D = __DATA__;
+const AG = {
+  opus:   { name: "Opus 5.5", c: "var(--a-opus)", shape: "" },
+  codex:  { name: "ChatGPT", c: "var(--a-codex)", shape: "sq" },
+  gemini: { name: "Gemini", c: "var(--a-gemini)", shape: "tri" },
+  sonnet: { name: "Sonnet", c: "var(--a-other)", shape: "" },
+  haiku:  { name: "Haiku", c: "var(--a-other)", shape: "" },
+};
+const KIND = { code: "代码", doc: "文档", image: "图片", review: "审阅", scan: "扫描", research: "调研" };
+const EV = { plan: "识别", dispatch: "派发", start: "开始", progress: "进度", done: "提交结果", accept: "验收通过", reject: "退回", fail: "失败", verify: "验证", note: "备注" };
+const PROG = { command_execution: "执行命令", web_search: "联网搜索", file_change: "修改文件", reasoning: "推理" };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ag = id => AG[id] || { name: id, c: "var(--a-other)", shape: "" };
+const dot = id => `<span class="dot ${ag(id).shape}" style="--c:${ag(id).c}" aria-hidden="true"></span>`;
+const who = id => ag(id).name;
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? Math.round(n / 1e3) + "k" : String(n);
+const NOW = new Date(D.now);
+const day = iso => iso.slice(0, 10) === D.now.slice(0, 10) ? "" : `${+iso.slice(5, 7)}月${+iso.slice(8, 10)}日 `;
+const hm = iso => iso ? iso.slice(11, 16) : "";
+const when = iso => day(iso) + hm(iso);
+const dur = s => s == null ? "" : s < 60 ? "不到 1 分" : Math.round(s / 60) + " 分";
+const secBetween = (a, b) => (new Date(b) - new Date(a)) / 1000;
+
+function cutoff(v) {
+  if (v === "today") { const d = new Date(NOW); return new Date(D.now.slice(0, 10) + "T00:00:00" + D.now.slice(19)); }
+  return new Date(NOW - (+v) * 3600e3);
+}
+
+// 汇总句
+document.getElementById("summary").innerHTML =
+  `${+D.now.slice(5, 7)} 月 ${+D.now.slice(8, 10)} 日 ${hm(D.now)} 的快照：全部 <strong>${D.totals.tasks}</strong> 个任务、<strong>${D.totals.events}</strong> 条事件，` +
+  `<strong>${D.totals.accepted}</strong> 个已验收，<strong>${D.running.length}</strong> 个仍标记为运行中，没有待验收的任务。` +
+  `累计记录的 Token：输入 <strong>${fmt(D.tokenTotals.in)}</strong>，输出 <strong>${fmt(D.tokenTotals.out)}</strong>（各执行者相加）。`;
+
+// 需要处理
+const attn = document.getElementById("attn");
+attn.innerHTML = D.running.length ? D.running.map(t => `
+  <div class="attn">
+    <div class="attn-row">
+      <span class="state"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${t.idleHours} 小时无更新</span>
+      <span class="id">${esc(t.id)}</span><span>${esc(t.title)}</span>
+    </div>
+    <p>执行者是 ${who(t.owner)}，最后一条记录在 ${when(t.updated)}。如果任务已经结束，请补记结果或标记失败，否则它会一直占着"运行中"。</p>
+    <div class="acts" data-id="${esc(t.id)}">
+      <button class="btn" type="button" data-act="done">查看补记结果的命令</button>
+      <button class="btn ghost" type="button" data-act="fail">查看标记失败的命令</button>
+      <p class="status-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>`).join("") : `<p class="empty">没有需要处理的任务。</p>`;
+attn.addEventListener("click", e => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const box = b.closest(".acts");
+  const cmd = `py -3.12 hub.py log --task ${box.dataset.id} --agent opus --event ${b.dataset.act} --msg "说明"`;
+  box.querySelector(".status-msg").innerHTML = `示范稿不会改动任务。在 agent_hub 目录运行：<code>${esc(cmd)}</code>`;
+});
+
+document.getElementById("legend").innerHTML = ["opus", "codex", "gemini"].map(id => `<span>${dot(id)}${who(id)}</span>`).join("");
+
+// 接力单
+function runHTML(r) {
+  const span = r.start && r.end ? `${hm(r.start)}–${hm(r.end)}` : r.start ? `${hm(r.start)} 开始` : r.end ? `${hm(r.end)} 提交` : "";
+  const s = r.seconds ?? (r.start && r.end ? secBetween(r.start, r.end) : null);
+  const st = r.status === "fail" ? `<span class="st fail">失败</span>` : r.status === "open" ? `<span class="st open">${r.start ? "没有结束记录" : ""}</span>` : "";
+  return `<div class="run"><span class="who">${dot(r.agent)}${who(r.agent)}</span><span class="span">${span}</span>${s != null && r.status !== "open" ? `<span class="d">${dur(s)}</span>` : ""}${st}</div>`;
+}
+function cell(label, inner) { return `<div class="cell"><span class="sl">${label}</span><span class="vh">${label}：</span><div class="val">${inner}</div></div>`; }
+function rowHTML(t) {
+  const fails = t.runs.filter(r => r.status === "fail").length, rej = t.verdicts.filter(v => v.event === "reject").length;
+  const flags = [t.status === "running" ? `<span class="flag run">运行中</span>` : "", fails ? `<span class="flag bad">${fails} 次失败</span>` : "", rej ? `<span class="flag bad">${rej} 次退回</span>` : ""].join("");
+  const plan = t.plan ? `<span>${when(t.plan)}</span>` : `<span class="none">无记录</span>`;
+  const disp = t.dispatches.length ? t.dispatches.map(d => `<span class="who">${hm(d.ts)} 给 ${dot(d.to)}${who(d.to)}</span>`).join("") : `<span class="none">无单独记录</span>`;
+  const runs = t.runs.length ? t.runs.map(runHTML).join("") : `<span class="none">无记录</span>`;
+  const last = t.verdicts[t.verdicts.length - 1];
+  const ver = last ? `<span><span class="verdict ${last.event === "accept" ? "ok" : "rej"}">${last.event === "accept" ? "通过" : "退回"}</span> ${when(last.ts)}</span>` :`<span class="none">${t.status === "running" ? "未到" : "无记录"}</span>`;
+  return `<details class="r">
+    <summary class="r-sum">
+      <div class="task"><span class="t">${esc(t.title)}</span>
+        <span class="m"><b>${esc(t.id)}</b><span>${KIND[t.kind] || esc(t.kind)}，${esc(t.cx || "—")}复杂度</span>${flags}</span></div>
+      ${cell("识别", plan)}${cell("分发", disp)}${cell("执行与提交", runs)}${cell("验收", ver)}
+    </summary>
+    <div class="r-body">
+      ${t.reason ? `<p class="why">分配理由：${esc(t.reason)}</p>` : ""}
+      ${t.criteria && t.criteria.length ? `<p>验收标准</p><ul>${t.criteria.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+      ${last && last.msg ? `<p>验收结论：${esc(last.msg)}</p>` : ""}
+      <p>用时取执行者自己记录的运行秒数；没有记录时按开始到提交的时间差计算。</p>
+    </div>
+  </details>`;
+}
+
+// 事件：同一任务、同一执行者连续的进度合并成一行
+function eventsHTML(list) {
+  const evs = [];
+  for (const e of list) {
+    const last = evs[evs.length - 1];
+    if (e.event === "progress" && last && last.event === "progress" && last.task === e.task && last.agent === e.agent) {
+      last.n++; last.kinds.add(PROG[e.msg] || e.msg); last.ts = e.ts; continue;
+    }
+    evs.push({ ...e, n: 1, kinds: new Set(e.event === "progress" ? [PROG[e.msg] || e.msg] : []) });
+  }
+  return evs.slice(-14).reverse().map(e => {
+    let msg;
+    if (e.event === "progress") msg = `<span class="k">${esc(e.task)}</span>进度 ${e.n} 条：${[...e.kinds].map(esc).join("、")}`;
+    else {
+      const full = e.msg, cut = full.indexOf("。"), short = cut > 0 && cut < full.length - 1 ? full.slice(0, cut + 1) : full;
+      const tk = e.tokens ? `输入 ${fmt(e.tokens.in)}，输出 ${fmt(e.tokens.out)}` : "";
+      const more = short !== full || tk ? `<details><summary>展开全文${tk ? "和 Token" : ""}</summary><p>${esc(full)}</p>${tk ? `<p class="tk">${tk}</p>` : ""}</details>` : "";
+      const cls = e.event === "accept" ? "ok" : (e.event === "fail" || e.event === "reject") ? "bad" : "";
+      msg = `<span class="k">${esc(e.task)}</span><em class="${cls}">${EV[e.event] || esc(e.event)}</em>${esc(short)}${more}`;
+    }
+    return `<li><time datetime="${e.ts}">${when(e.ts)}</time><span class="who">${dot(e.agent)}${who(e.agent)}</span><span class="msg">${msg}</span></li>`;
+  }).join("") || `<li class="empty">这个时间范围内没有事件。</li>`;
+}
+
+function render() {
+  const v = document.getElementById("range").value, c = cutoff(v);
+  const rows = D.tasks.filter(t => t.status === "running" || new Date(t.updated) >= c);
+  document.getElementById("relay").innerHTML =
+    `<div class="r-head" aria-hidden="true"><div>任务</div><div>识别</div><div>分发</div><div>执行与提交</div><div>验收</div></div>` +
+    (rows.length ? rows.map(rowHTML).join("") : `<p class="empty" style="padding:14px">这个时间范围内没有任务。</p>`);
+  const label = document.getElementById("range").selectedOptions[0].textContent;
+  const runningN = rows.filter(t => t.status === "running").length;
+  document.getElementById("relay-count").textContent =
+    `${label}更新过的任务 ${rows.length - runningN} 个${runningN ? `，另有 ${runningN} 个运行中的任务始终排在最前` : ""}。`;
+  document.getElementById("events").innerHTML = eventsHTML(D.events.filter(e => new Date(e.ts) >= c));
+}
+document.getElementById("range").addEventListener("change", render);
+render();
+
+// 执行者
+const edge = Object.fromEntries(D.edges.map(e => [e.to, e.count]));
+const A = Object.fromEntries(D.agents.map(a => [a.id, a]));
+const hrs = s => (s / 3600).toFixed(1) + " 小时";
+const rot = D.models.gemini_rotation.map(m => m.replace("gemini-pro-orchestrator-neon", "Neon").replace("gemini-pro-orchestrator", "Carbon"));
+const cool = Object.keys(D.models.gemini_exhausted || {}).length;
+document.getElementById("agents").innerHTML = [
+  ["opus", "识别、派发、验收", [["派发", A.opus.dispatched + " 次"], ["验收通过", A.opus.accepted + " 次"], ["退回", A.opus.rejected + " 次"]]],
+  ["codex", `画图、写代码、跨厂商审阅，模型 ${esc(D.models.codex)}`, [["收到派发", (edge.codex || 0) + " 次"], ["完成", A.codex.done + " 个"], ["运行时长", hrs(A.codex.seconds)], ["Token 输入", fmt(A.codex.tokens_in)], ["Token 输出", fmt(A.codex.tokens_out)]]],
+  ["gemini", `文档与规格明确的代码，${rot[0]} 优先，备用 ${rot[1]}`, [["收到派发", (edge.gemini || 0) + " 次"], ["完成", A.gemini.done + " 个"], ["失败", A.gemini.fail + " 次", A.gemini.fail ? "bad" : ""], ["运行时长", hrs(A.gemini.seconds)], ["Token 输入", fmt(A.gemini.tokens_in)], ["Token 输出", fmt(A.gemini.tokens_out)], ["模型冷却", cool ? cool + " 个" : "无"]]],
+].map(([id, role, kv]) => `
+  <div class="agent">
+    <div class="n">${dot(id)}${who(id)}<span class="live ${A[id].busy ? "busy" : "idle"}">${A[id].busy ? "工作中" : "空闲"}</span></div>
+    <div class="role">${role}</div>
+    <dl class="kv">${kv.map(([k, v, c]) => `<dt>${k}</dt><dd class="${c || ""}">${v}</dd>`).join("")}</dl>
+  </div>`).join("");
+document.getElementById("hist").textContent = `Sonnet（收到 ${edge.sonnet || 0} 次派发）和 Haiku（${edge.haiku || 0} 次）是早期成员，现在不再派活。数字都是协作台建立以来的累计值，不随时间范围变化。`;
+
+// 最新产出
+document.getElementById("outs").innerHTML = D.outputs.map(o => `
+  <li><span class="f">${esc(o.file)}</span>
+    <span class="m"><span class="who">${dot(o.by)}${who(o.by)}</span><span>${esc(o.task)}</span><span>${when(o.ts)} 提交</span>${o.accepted ? `<span class="ok">${hm(o.accepted)} 已验收</span>` : `<span class="wait">待验收</span>`}</span>
+    <span class="p">${esc(o.dir)}</span></li>`).join("");
+
+document.getElementById("foot").textContent =
+  `这是按 AESTHETIC.md v1.1 做的静态改版示范，数据取自本机协作台 ${D.now.slice(0, 10)} ${hm(D.now)} 的快照，不会自动更新。` +
+  `原总览的统计卡、协作网络、运行时间线、实时事件、最新产出、看板入口、时间范围与刷新，在这里分别是：顶部汇总句、执行者栏、接力单、最近事件、最新产出、顶部导航、右上角控件。`;
+</script>
